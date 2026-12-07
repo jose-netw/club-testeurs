@@ -105,7 +105,7 @@ function afficher() {
 
 J’ai créé des applications Android et je voudrais les publier sur le Play Store. Mais avant de l’autoriser, Google exige que chaque application soit essayée par au moins ${CONFIG.testeursRequis} personnes pendant ${CONFIG.joursRequis} jours d’affilée. Sans testeurs, elles ne peuvent pas sortir.
 
-Concrètement : vous choisissez l’appli qui vous plaît, vous l’ouvrez quelques minutes par jour et vous me dites ce que vous en pensez. Il faut un téléphone Android, et il y a des cadeaux pour les testeurs 🎁
+Concrètement : vous choisissez les applis à essayer (l’idéal, c’est de prendre les ${CONFIG.applis.length} !), vous les ouvrez quelques minutes par jour et vous me dites ce que vous en pensez. Il faut un téléphone Android, et il y a des cadeaux pour les testeurs 🎁
 
 Inscription en 1 minute : ${site()}
 

@@ -64,7 +64,7 @@ function pageAccueil() {
 
     <h2>Comment ça marche</h2>
     <ol class="etapes">
-      <li><b>Choisissez</b> une ou plusieurs applications.</li>
+      <li><b>Choisissez</b> vos applications : l’idéal est de prendre les ${CONFIG.applis.length}.</li>
       <li><b>Patientez</b> le temps que votre adresse soit autorisée sur Google Play.</li>
       <li><b>Installez</b> depuis le Play Store avec le lien qui apparaîtra ici.</li>
       <li><b>Ouvrez l’appli</b> chaque jour ou presque pendant ${CONFIG.joursRequis} jours, et pointez ici. Ne la désinstallez pas avant la fin.</li>
@@ -73,7 +73,10 @@ function pageAccueil() {
 
     <h2 id="inscription">Inscription</h2>
     <form id="form">
-      <fieldset><legend>Quelles applis voulez-vous tester ?</legend>${choixApplis(CONFIG.applis)}</fieldset>
+      <fieldset><legend>Quelles applis voulez-vous tester ?</legend>
+        <div class="alerte">⭐ <b>L’idéal : prenez les ${CONFIG.applis.length} !</b> Chaque appli a besoin de ${CONFIG.testeursRequis} testeurs : en les prenant toutes, vous les aidez toutes à sortir. Une seule, c’est déjà un grand coup de main.
+          <button type="button" class="bouton clair bord" id="tout">Je prends les ${CONFIG.applis.length}</button></div>
+        ${choixApplis(CONFIG.applis)}</fieldset>
       <label>Prénom<input name="prenom" required maxlength="40" autocomplete="given-name"></label>
       <label>Adresse Gmail utilisée sur le Play Store
         <input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="prenom@gmail.com">
@@ -90,6 +93,8 @@ function pageAccueil() {
 
   chargerCompteurs();
   afficherCompteurs();
+
+  $('#tout').onclick = () => $('#form').querySelectorAll('input[name=appli]').forEach(i => i.checked = true);
 
   $('#form').addEventListener('submit', async e => {
     e.preventDefault();
@@ -176,7 +181,8 @@ function pageSuivi() {
     <div class="alerte">🔑 Gardez votre lien personnel pour revenir ici depuis n’importe quel appareil.
       <button class="bouton clair bord" id="garder">Copier mon lien personnel</button></div>
     ${moi.tests.map(carteTest).join('')}
-    ${autres.length ? `<details class="carte"><summary>➕ Tester une autre appli</summary>
+    ${autres.length ? `<p class="alerte">⭐ L’idéal est de tester les ${CONFIG.applis.length} applis : il vous en reste ${autres.length} à ajouter ci-dessous.</p>
+      <details class="carte"><summary>➕ Tester une autre appli</summary>
       <form id="ajout">${choixApplis(autres)}<button class="bouton">Ajouter</button></form></details>` : ''}
     <h2>Vos cadeaux</h2>
     ${cartesCadeaux()}
