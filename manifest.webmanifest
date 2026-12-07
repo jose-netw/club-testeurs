@@ -1,0 +1,9 @@
+{
+  "name": "Club Testeurs",
+  "short_name": "Testeurs",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f5f4fb",
+  "theme_color": "#4f46e5",
+  "icons": [{ "src": "icons/club.png", "sizes": "512x512", "type": "image/png" }]
+}
