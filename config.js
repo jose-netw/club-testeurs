@@ -23,13 +23,7 @@ const CONFIG = {
       resume: 'Casse-tête : triez les billes de couleur dans les tubes.' },
     { id: 'sos-main-verte', nom: 'SOS Main Verte', paquet: 'app.sos.mainverte', icone: 'icons/sos-main-verte.png',
       resume: 'Reconnaissez vos plantes en photo et soignez-les.' },
-    { id: 'orbite', nom: 'Orbite', paquet: 'fr.monjeu.orbite', icone: 'icons/orbite.png',
-      resume: 'Petit jeu d’adresse dans l’espace.' },
     { id: 'abysses', nom: 'Abysses', paquet: 'app.abysses.atlas', emoji: '🐙',
-      resume: 'L’atlas des espèces marines, pays par pays.' },
-    { id: 'photographe-plus', nom: 'Photographe+', paquet: 'app.photographe.plus', icone: 'icons/photographe-plus.png',
-      resume: 'Outils pour photographes et pilotage de l’appareil en Wi-Fi.' },
-    { id: 'sos-facture', nom: 'SOS Facture', paquet: 'app.sos.facture', emoji: '🧾',
-      resume: 'Suivez les remboursements santé de toute la famille.' }
+      resume: 'L’atlas des espèces marines, pays par pays.' }
   ]
 };
