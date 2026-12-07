@@ -101,7 +101,15 @@ function afficher() {
   $('#maj').onclick = () => charger('adminDonnees');
   $('#sortir').onclick = () => { localStorage.removeItem(CLE); base = null; connexion(); };
   $('#partager').onclick = () => copier(
-    `Bonjour ! 👋 Je lance mes applications Android et j’ai besoin de testeurs avant leur sortie sur le Play Store. Vous choisissez celle qui vous plaît, vous l’essayez ${CONFIG.joursRequis} jours, et il y a des cadeaux pour les testeurs 🎁 Inscription en 1 minute : ${site()}`,
+    `Bonjour ! 👋 José a besoin de vous ! 🙏
+
+J’ai créé des applications Android et je voudrais les publier sur le Play Store. Mais avant de l’autoriser, Google exige que chaque application soit essayée par au moins ${CONFIG.testeursRequis} personnes pendant ${CONFIG.joursRequis} jours d’affilée. Sans testeurs, elles ne peuvent pas sortir.
+
+Concrètement : vous choisissez l’appli qui vous plaît, vous l’ouvrez quelques minutes par jour et vous me dites ce que vous en pensez. Il faut un téléphone Android, et il y a des cadeaux pour les testeurs 🎁
+
+Inscription en 1 minute : ${site()}
+
+Merci ! José`,
     'Message copié : collez-le dans WhatsApp.');
 
   document.querySelectorAll('section[data-appli]').forEach(s => {
