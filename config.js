@@ -1,7 +1,7 @@
 // Seul fichier à modifier : adresse du script Google, applications, cadeaux.
 const CONFIG = {
   // Collez ici l'adresse de l'application Web Apps Script (elle finit par /exec)
-  api: '',
+  api: 'https://script.google.com/macros/s/AKfycbxguhSu-YVDfuzT8eElCcOs4HusXtQY7IHiS-jcEwGE8weZwVWAeyCIBsnprucI1kf8/exec',
 
   joursRequis: 14,      // durée exigée par Google
   testeursRequis: 12,   // minimum exigé par Google, par application
