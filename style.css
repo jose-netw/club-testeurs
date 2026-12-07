@@ -28,6 +28,8 @@ label { display: block; margin: 12px 0; font-weight: 600; }
 input:not([type=checkbox]), textarea, select { display: block; width: 100%; margin-top: 4px; padding: 12px; font: inherit; border: 1px solid var(--bord); border-radius: 10px; background: var(--carte); color: var(--texte); }
 input[type=checkbox] { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
 label small { font-weight: 400; }
+.compteur { color: var(--accent); }
+.compteur:empty { display: none; }
 .choix { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin: 8px 0; font-weight: 400; cursor: pointer; }
 .choix:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .choix em { font-size: .72rem; font-style: normal; background: var(--alerte); border-radius: 20px; padding: 1px 8px; white-space: nowrap; }

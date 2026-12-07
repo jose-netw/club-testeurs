@@ -25,8 +25,27 @@ const choixApplis = applis => applis.map(a => `
   <label class="choix">
     <input type="checkbox" name="appli" value="${a.id}">
     ${logo(a)}
-    <span><b>${esc(a.nom)}</b>${a.priorite ? ' <em>recherche testeurs en priorité</em>' : ''}<small>${esc(a.resume)}</small></span>
+    <span><b>${esc(a.nom)}</b>${a.priorite ? ' <em>recherche testeurs en priorité</em>' : ''}<small>${esc(a.resume)}</small>${compteur(a.id)}</span>
   </label>`).join('');
+
+let compteurs = null; // totaux par appli, null tant que le script ne les a pas donnés
+function afficherCompteurs() {
+  if (!compteurs) return;
+  document.querySelectorAll('[data-compteur]').forEach(e => {
+    const c = compteurs[e.dataset.compteur] || { inscrits: 0, enTest: 0 };
+    const reste = CONFIG.testeursRequis - c.inscrits;
+    e.textContent = `👥 ${c.inscrits} inscrit${c.inscrits > 1 ? 's' : ''}, ${c.enTest} en cours de test · `
+      + (reste > 0 ? `il en manque ${reste} sur ${CONFIG.testeursRequis}` : `objectif de ${CONFIG.testeursRequis} atteint 🎉`);
+  });
+}
+async function chargerCompteurs() {
+  if (!CONFIG.api) return;
+  const r = await api('compteurs');
+  if (!r.ok) return;
+  compteurs = r.compteurs;
+  afficherCompteurs();
+}
+const compteur = id => `<small class="compteur" data-compteur="${id}"></small>`;
 
 const coches = form => [...form.querySelectorAll('input[name=appli]:checked')].map(i => i.value);
 
@@ -68,6 +87,9 @@ function pageAccueil() {
     <details><summary>Que deviennent mes données ?</summary>
       <p>Elles sont enregistrées dans un tableau Google privé, lu uniquement par le développeur des applications. Elles ne sont ni vendues ni utilisées pour de la publicité. Elles sont effacées au plus tard 6 mois après la fin des tests, sauf les noms nécessaires pour tenir les cadeaux promis. Vous pouvez tout effacer à tout moment avec le bouton « Supprimer mes données » de votre suivi, ou le demander à la personne qui vous a invité.</p></details>
     <p class="petit centre">Déjà inscrit ? Ouvrez votre lien personnel pour retrouver votre suivi.</p>`;
+
+  chargerCompteurs();
+  afficherCompteurs();
 
   $('#form').addEventListener('submit', async e => {
     e.preventDefault();
@@ -133,6 +155,7 @@ function carteTest(t) {
   return `
     <section class="carte" data-appli="${a.id}">
       <div class="titre">${logo(a)}<h3>${esc(a.nom)}</h3></div>
+      ${compteur(a.id)}
       ${corps}
       <details><summary>Signaler un bug ou donner une idée</summary>
         <form class="avis">
@@ -159,6 +182,9 @@ function pageSuivi() {
     ${cartesCadeaux()}
     <button class="bouton" id="inviter">📣 Inviter un proche à tester</button>
     <p class="centre"><button class="lien" id="supprimer">Supprimer mes données</button></p>`;
+
+  chargerCompteurs();
+  afficherCompteurs();
 
   $('#garder').onclick = () => copier(`${adresse()}#moi=${moi.token}`, 'Lien copié : envoyez-le-vous par message.');
   $('#inviter').onclick = async () => {
