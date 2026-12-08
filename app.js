@@ -180,6 +180,10 @@ function pageSuivi() {
     </header>
     <div class="alerte">🔑 Gardez votre lien personnel pour revenir ici depuis n’importe quel appareil.
       <button class="bouton clair bord" id="garder">Copier mon lien personnel</button></div>
+    <details class="carte aide" ${moi.tests.some(t => t.statut !== 'rejoint') ? 'open' : ''}>
+      <summary>🎬 Aide en vidéo : la marche à suivre (3 min, avec le son)</summary>
+      <video src="video/mode-emploi.mp4" poster="video/apercu.jpg" controls playsinline preload="none"></video>
+    </details>
     ${moi.tests.map(carteTest).join('')}
     ${autres.length ? `<p class="alerte">⭐ L’idéal est de tester les ${CONFIG.applis.length} applis : il vous en reste ${autres.length} à ajouter ci-dessous.</p>
       <details class="carte"><summary>➕ Tester une autre appli</summary>
