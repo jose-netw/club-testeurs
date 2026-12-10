@@ -58,6 +58,12 @@ function pageAccueil() {
       <a class="bouton clair" href="#inscription">Je participe</a>
     </header>
 
+    <section class="carte aide video-accueil">
+      <h2>🎬 Tout comprendre en 3 minutes</h2>
+      <p class="petit">Je vous explique moi-même comment devenir testeur, pas à pas. Pensez à mettre le son 🔊</p>
+      <video src="video/mode-emploi.mp4" poster="video/apercu.jpg" controls playsinline preload="metadata"></video>
+    </section>
+
     <h2>Vos cadeaux</h2>
     ${cartesCadeaux()}
     <p class="petit">Débloqués après ${CONFIG.joursRequis} jours de test, avec au moins ${CONFIG.joursActifsCadeau} jours pointés. Ils ne dépendent jamais d’une note ou d’un avis positif.</p>
@@ -81,9 +87,13 @@ function pageAccueil() {
       <label>Adresse Gmail utilisée sur le Play Store
         <input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="prenom@gmail.com">
         <small>Pour la trouver : ouvrez le Play Store et touchez votre photo en haut à droite.</small></label>
-      <label>Numéro WhatsApp (facultatif, pour les rappels)<input name="whatsapp" type="tel" maxlength="20" autocomplete="tel"></label>
+      <fieldset class="rappels"><legend>Comment voulez-vous recevoir les rappels ?</legend>
+        <label class="choix"><input type="radio" name="rappel" value="email" checked> ✉️ Par e-mail, à la même adresse Gmail que le Play Store</label>
+        <label class="choix"><input type="radio" name="rappel" value="whatsapp"> 💬 Sur WhatsApp</label>
+        <label id="champ-wa" hidden>Votre numéro WhatsApp<input name="whatsapp" type="tel" maxlength="20" autocomplete="tel" placeholder="06 12 34 56 78"></label>
+      </fieldset>
       <label class="accord"><input type="checkbox" name="accord" required>
-        <span>J’accepte que mon prénom, mon adresse e-mail, mon numéro s’il est indiqué et mon suivi de test soient enregistrés pour organiser ce test, et que mon e-mail soit ajouté à la liste des testeurs sur Google Play.</span></label>
+        <span>J’accepte que mon prénom, mon adresse e-mail, mon numéro s’il est indiqué et mon suivi de test soient enregistrés pour organiser ce test, que mon e-mail soit ajouté à la liste des testeurs sur Google Play, et de recevoir les rappels du test par le moyen choisi ci-dessus.</span></label>
       <button class="bouton" ${CONFIG.api ? '' : 'disabled'}>${CONFIG.api ? 'Je deviens testeur' : 'Inscriptions bientôt ouvertes'}</button>
     </form>
 
@@ -95,17 +105,25 @@ function pageAccueil() {
   afficherCompteurs();
 
   $('#tout').onclick = () => $('#form').querySelectorAll('input[name=appli]').forEach(i => i.checked = true);
+  $('#form').querySelectorAll('input[name=rappel]').forEach(r => r.onchange = () => {
+    const wa = $('#form').rappel.value === 'whatsapp';
+    $('#champ-wa').hidden = !wa;
+    $('#form').whatsapp.required = wa;
+    if (wa) $('#form').whatsapp.focus();
+  });
 
   $('#form').addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.target;
     const applis = coches(f);
     if (!applis.length) return toast('Choisissez au moins une application.');
+    const parWa = f.rappel.value === 'whatsapp';
+    if (parWa && f.whatsapp.value.replace(/\D/g, '').length < 9) return toast('Indiquez votre numéro WhatsApp, ou choisissez les rappels par e-mail.');
     const bouton = f.querySelector('button');
     bouton.disabled = true;
     const r = await api('inscription', {
       applis, parrain, prenom: f.prenom.value, email: f.email.value,
-      whatsapp: f.whatsapp.value, consentement: f.accord.checked
+      whatsapp: parWa ? f.whatsapp.value : '', consentement: f.accord.checked
     });
     bouton.disabled = false;
     if (!r.ok) return erreur(r);
